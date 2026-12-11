@@ -199,5 +199,19 @@
       "opponent": {"type": "String"},
       "losses": {"type": "int", "format": "decimalPattern"}
     }
+  },
+  "rockBeats": "Rock breaks scissors",
+  "paperBeats": "Paper wraps rock",
+  "scissorsBeats": "Scissors cut paper",
+  "roundByRound": "Round by round",
+  "recapSemantics": "Round {number}: {player} {playerMove}, {opponent} {opponentMove}",
+  "@recapSemantics": {
+    "placeholders": {
+      "number": {"type": "int", "format": "decimalPattern"},
+      "player": {"type": "String"},
+      "playerMove": {"type": "String"},
+      "opponent": {"type": "String"},
+      "opponentMove": {"type": "String"}
+    }
   }
 }

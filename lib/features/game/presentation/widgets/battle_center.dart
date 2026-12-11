@@ -22,6 +22,7 @@ class BattleCenter extends StatefulWidget {
     required this.opponentName,
     required this.chantDuration,
     this.playerName,
+    this.winningMove,
     this.onBeat,
   });
 
@@ -30,6 +31,9 @@ class BattleCenter extends StatefulWidget {
   final String prompt;
   final String opponentName;
   final String? playerName;
+
+  /// Hand that took the round; null for a draw.
+  final Move? winningMove;
   final Duration chantDuration;
 
   /// Called at the start of each of the three chant beats.
@@ -130,6 +134,7 @@ class _BattleCenterState extends State<BattleCenter>
           outcome: widget.outcome,
           opponentName: widget.opponentName,
           playerName: widget.playerName,
+          winningMove: widget.winningMove,
           showHint: widget.phase == GamePhase.roundResult,
         ),
     };
@@ -219,12 +224,14 @@ class _ResultBanner extends StatelessWidget {
     required this.outcome,
     required this.opponentName,
     required this.playerName,
+    required this.winningMove,
     required this.showHint,
   });
 
   final RoundOutcome? outcome;
   final String opponentName;
   final String? playerName;
+  final Move? winningMove;
   final bool showHint;
 
   @override
@@ -292,6 +299,16 @@ class _ResultBanner extends StatelessWidget {
             ),
           ),
         ),
+        if (winningMove case final move?) ...[
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            move.reason(context),
+            style: theme.textTheme.titleMedium?.copyWith(
+              color: theme.colorScheme.onSurface,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ],
         if (showHint) ...[
           const SizedBox(height: AppSpacing.xs),
           Text(

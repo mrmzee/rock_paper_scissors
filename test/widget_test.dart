@@ -11,6 +11,7 @@ import 'package:rock_paper_scissors/features/game/domain/entities/opponent.dart'
 import 'package:rock_paper_scissors/features/game/presentation/views/game_page.dart';
 import 'package:rock_paper_scissors/features/game/presentation/widgets/hand_art.dart';
 import 'package:rock_paper_scissors/features/game/presentation/widgets/hand_card.dart';
+import 'package:rock_paper_scissors/features/game/presentation/widgets/round_recap.dart';
 import 'package:rock_paper_scissors/features/stats/presentation/views/stats_page.dart';
 
 import 'helpers/sequence_opponent_strategy.dart';
@@ -71,6 +72,8 @@ void main() {
     await tester.tap(find.byKey(const Key('pick_paper')));
     await tester.pump();
     expect(find.text('Rock…'), findsOneWidget);
+    // The score must not give the result away during the chant.
+    expect(_score('player_score', '0'), findsOneWidget);
 
     await tester.pump(const Duration(milliseconds: 30));
     await tester.pump();
@@ -103,12 +106,69 @@ void main() {
       ('Paper…', Move.paper),
       ('Scissors!', Move.scissors),
     ]) {
-      await tester.pump(const Duration(milliseconds: 300));
-      await tester.pump(const Duration(milliseconds: 200));
+      await tester.pump(const Duration(milliseconds: 310));
       expect(find.text(word), findsOneWidget);
       expect(stageHands(move), findsNWidgets(2));
     }
 
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(days: 1));
+  });
+
+  testWidgets('a round says why it was won', (tester) async {
+    await tester.pumpWidget(_gameApp());
+
+    await tester.tap(find.byKey(const Key('pick_paper')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 30));
+    await tester.pump();
+
+    expect(find.text('Paper wraps rock'), findsOneWidget);
+    await tester.pump(const Duration(days: 1));
+  });
+
+  testWidgets('pause is unavailable while the hands are revealed',
+      (tester) async {
+    await tester.pumpWidget(_gameApp());
+
+    await tester.tap(find.byKey(const Key('pick_paper')));
+    await tester.pump();
+    await tester.tap(find.byTooltip('Pause'));
+    await tester.pump();
+
+    expect(find.text('Keep playing'), findsNothing);
+    await tester.pump(const Duration(milliseconds: 30));
+    await tester.pump(const Duration(days: 1));
+  });
+
+  testWidgets('the match result recaps every round', (tester) async {
+    await tester.pumpWidget(
+      _gameApp(
+        mode: MatchMode.bestOf5,
+        robotMoves: const [Move.rock, Move.rock, Move.rock],
+      ),
+    );
+
+    for (var round = 0; round < 3; round++) {
+      await tester.tap(find.byKey(const Key('pick_paper')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 30));
+      await tester.pump();
+      if (round < 2) {
+        await tester.pump(const Duration(milliseconds: 300));
+        await tester.tap(find.text('Tap to continue'));
+        await tester.pump(const Duration(seconds: 1));
+      }
+    }
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(seconds: 1));
+
+    final recap = find.byType(RoundRecap);
+    expect(recap, findsOneWidget);
+    expect(
+      find.descendant(of: recap, matching: find.byType(HandArt)),
+      findsNWidgets(6),
+    );
     await tester.pump(const Duration(days: 1));
   });
 
@@ -142,6 +202,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       if (round < 2) {
+        await tester.pump(const Duration(milliseconds: 300));
         await tester.tap(find.text('Tap to continue'));
         await tester.pump();
         await tester.pump(const Duration(seconds: 1));

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:rock_paper_scissors/core/l10n/l10n.dart';
 import 'package:rock_paper_scissors/core/theme/app_spacing.dart';
+import 'package:rock_paper_scissors/core/theme/game_colors.dart';
 import 'package:rock_paper_scissors/core/widgets/chunky_button.dart';
 import 'package:rock_paper_scissors/features/game/presentation/widgets/player_badge.dart';
 
@@ -19,6 +20,7 @@ class FriendCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final ink = selected ? GameColors.of(context).handInk : scheme.onSurface;
     final l10n = context.l10n;
     final name = l10n.opponentFriend;
     final hint = l10n.opponentFriendHint;
@@ -61,7 +63,7 @@ class FriendCard extends StatelessWidget {
               name,
               maxLines: 1,
               style: theme.textTheme.titleSmall?.copyWith(
-                color: scheme.onSurface,
+                color: ink,
                 fontWeight: FontWeight.w800,
                 height: 1.1,
               ),
@@ -73,7 +75,7 @@ class FriendCard extends StatelessWidget {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.labelSmall?.copyWith(
-              color: scheme.onSurface.withValues(alpha: 0.8),
+              color: ink.withValues(alpha: 0.8),
               fontWeight: FontWeight.w700,
             ),
           ),

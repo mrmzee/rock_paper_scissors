@@ -107,5 +107,10 @@
   "handoffReady": "آماده‌ام",
   "playerWinsMatch": "{player} قهرمان شد!",
   "friendMatchSubtitle": "چه بازی‌ای بود!",
-  "versusScoreSemantics": "{player} {wins}، {opponent} {losses}"
+  "versusScoreSemantics": "{player} {wins}، {opponent} {losses}",
+  "rockBeats": "سنگ قیچی را می‌شکند",
+  "paperBeats": "کاغذ سنگ را می‌پوشاند",
+  "scissorsBeats": "قیچی کاغذ را می‌برد",
+  "roundByRound": "دور به دور",
+  "recapSemantics": "دور {number}: {player} {playerMove}، {opponent} {opponentMove}"
 }

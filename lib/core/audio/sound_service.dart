@@ -39,6 +39,23 @@ final class SilentSoundService implements SoundService {
 /// Plays effects with one reusable player per effect so rapid taps restart
 /// the sound instead of stacking players.
 final class AudioSoundService implements SoundService {
+  AudioSoundService() {
+    AudioPlayer.global.setAudioContext(_context).catchError((Object error) {
+      debugPrint('Audio context failed: $error');
+    });
+  }
+
+  /// Short effects mix with whatever is already playing and stay quiet when
+  /// the phone is silenced.
+  static final _context = AudioContext(
+    iOS: AudioContextIOS(category: AVAudioSessionCategory.ambient),
+    android: const AudioContextAndroid(
+      contentType: AndroidContentType.sonification,
+      usageType: AndroidUsageType.game,
+      audioFocus: AndroidAudioFocus.none,
+    ),
+  );
+
   final Map<Sfx, AudioPlayer> _players = {};
 
   @override

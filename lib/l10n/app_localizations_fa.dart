@@ -420,4 +420,26 @@ class AppLocalizationsFa extends AppLocalizations {
 
     return '$player $winsString، $opponent $lossesString';
   }
+
+  @override
+  String get rockBeats => 'سنگ قیچی را می‌شکند';
+
+  @override
+  String get paperBeats => 'کاغذ سنگ را می‌پوشاند';
+
+  @override
+  String get scissorsBeats => 'قیچی کاغذ را می‌برد';
+
+  @override
+  String get roundByRound => 'دور به دور';
+
+  @override
+  String recapSemantics(int number, String player, String playerMove,
+      String opponent, String opponentMove) {
+    final intl.NumberFormat numberNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String numberString = numberNumberFormat.format(number);
+
+    return 'دور $numberString: $player $playerMove، $opponent $opponentMove';
+  }
 }

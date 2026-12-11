@@ -149,8 +149,6 @@ class _GameViewState extends State<GameView> {
       listener: _onRoundRevealed,
       builder: (context, state) {
         final bloc = context.read<GameBloc>();
-        final match = state.match;
-
         return PopScope<void>(
           onPopInvokedWithResult: (didPop, result) {
             if (didPop) bloc.add(const GameExited());
@@ -180,9 +178,12 @@ class _GameViewState extends State<GameView> {
                           child: Column(
                             children: [
                               GameTopBar(
-                                match: match,
+                                match: state.shownMatch,
                                 onBack: () => Navigator.of(context).maybePop(),
-                                onPause: _openPauseMenu,
+                                onPause: state.phase == GamePhase.revealing ||
+                                        state.phase == GamePhase.matchOver
+                                    ? null
+                                    : _openPauseMenu,
                               ),
                               const SizedBox(height: AppSpacing.sm),
                               Expanded(

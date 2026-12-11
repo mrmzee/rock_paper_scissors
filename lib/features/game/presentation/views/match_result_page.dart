@@ -16,6 +16,7 @@ import 'package:rock_paper_scissors/features/game/presentation/mappers/robot_loo
 import 'package:rock_paper_scissors/features/game/presentation/widgets/opponent_avatar.dart';
 import 'package:rock_paper_scissors/features/game/presentation/widgets/player_badge.dart';
 import 'package:rock_paper_scissors/features/game/presentation/widgets/robot_avatar.dart';
+import 'package:rock_paper_scissors/features/game/presentation/widgets/round_recap.dart';
 
 enum MatchResultAction { playAgain, home }
 
@@ -131,17 +132,17 @@ class _MatchResultPageState extends State<MatchResultPage> {
                             child: _celebrate
                                 ? ToyBadge(
                                     color: colors.star,
-                                    size: 120,
+                                    size: 96,
                                     child: const Icon(
                                       Icons.emoji_events_rounded,
                                       color: Colors.white,
-                                      size: 72,
+                                      size: 56,
                                     ),
                                   )
                                 : RobotAvatar(
                                     difficulty: match.difficulty,
                                     mood: RobotMood.happy,
-                                    size: 120,
+                                    size: 96,
                                     semanticLabel: robotName,
                                   ),
                           ),
@@ -164,13 +165,15 @@ class _MatchResultPageState extends State<MatchResultPage> {
                             fontWeight: FontWeight.w700,
                           ),
                         ),
-                        const SizedBox(height: AppSpacing.xlg),
+                        const SizedBox(height: AppSpacing.md),
                         _FinalScore(match: match, won: _won),
+                        const SizedBox(height: AppSpacing.md),
+                        RoundRecap(match: match),
                         if (widget.achievements.isNotEmpty) ...[
                           const SizedBox(height: AppSpacing.lg),
                           NewAchievements(achievements: widget.achievements),
                         ],
-                        const SizedBox(height: AppSpacing.xxlg),
+                        const SizedBox(height: AppSpacing.lg),
                         _ResultButton(
                           icon: Icons.replay_rounded,
                           label: l10n.playAgain,

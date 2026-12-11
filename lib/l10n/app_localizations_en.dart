@@ -427,4 +427,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
     return '$player $winsString, $opponent $lossesString';
   }
+
+  @override
+  String get rockBeats => 'Rock breaks scissors';
+
+  @override
+  String get paperBeats => 'Paper wraps rock';
+
+  @override
+  String get scissorsBeats => 'Scissors cut paper';
+
+  @override
+  String get roundByRound => 'Round by round';
+
+  @override
+  String recapSemantics(int number, String player, String playerMove,
+      String opponent, String opponentMove) {
+    final intl.NumberFormat numberNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String numberString = numberNumberFormat.format(number);
+
+    return 'Round $numberString: $player $playerMove, $opponent $opponentMove';
+  }
 }

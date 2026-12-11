@@ -21,6 +21,7 @@ class ModeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final ink = selected ? GameColors.of(context).handInk : scheme.onSurface;
     final colors = GameColors.of(context);
     final l10n = context.l10n;
 
@@ -74,7 +75,7 @@ class ModeCard extends StatelessWidget {
             title,
             textAlign: TextAlign.center,
             style: theme.textTheme.titleMedium?.copyWith(
-              color: scheme.onSurface,
+              color: ink,
               fontWeight: FontWeight.w800,
               height: 1.1,
             ),
@@ -83,7 +84,7 @@ class ModeCard extends StatelessWidget {
             hint,
             textAlign: TextAlign.center,
             style: theme.textTheme.bodySmall?.copyWith(
-              color: scheme.onSurface.withValues(alpha: 0.8),
+              color: ink.withValues(alpha: 0.8),
               fontWeight: FontWeight.w700,
             ),
           ),

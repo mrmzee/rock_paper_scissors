@@ -44,6 +44,15 @@ final class Match extends Equatable {
 
   Round? get lastRound => history.isEmpty ? null : history.last;
 
+  /// The match as it stood before its latest round.
+  Match get beforeLastRound {
+    if (history.isEmpty) return this;
+    return history.take(history.length - 1).fold(
+          Match.start(mode: mode, difficulty: difficulty, opponent: opponent),
+          (match, round) => match.withRound(round),
+        );
+  }
+
   Match withRound(Round round) {
     final nextScore = scoreboard.record(round.outcome);
     final nextStreak = switch (round.outcome) {

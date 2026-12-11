@@ -154,6 +154,8 @@ class _HandCardState extends State<HandCard>
             shaking ? AppMotion.quick : AppMotion.celebrate,
           ),
           switchInCurve: AppMotion.pop,
+          // Only the new face is drawn, so two glyphs never overlap.
+          layoutBuilder: (current, previous) => current!,
           transitionBuilder: (child, animation) =>
               ScaleTransition(scale: animation, child: child),
           child: art,

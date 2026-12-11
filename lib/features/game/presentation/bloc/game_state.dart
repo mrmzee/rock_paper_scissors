@@ -30,6 +30,11 @@ final class GameState extends Equatable {
   /// Badges earned during this match, oldest first.
   final List<Achievement> achievements;
 
+  /// What the board may show: a round's score and streak stay hidden until
+  /// the hands are revealed.
+  Match get shownMatch =>
+      phase == GamePhase.revealing ? match.beforeLastRound : match;
+
   bool get canPick => phase == GamePhase.picking && !match.isOver;
 
   GameState copyWith({

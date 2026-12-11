@@ -61,6 +61,8 @@ class _ChunkyButtonState extends State<ChunkyButton> {
         : widget.color;
     final edge = Color.lerp(base, Colors.black, 0.22)!;
     final sink = _pressed ? widget.depth * 0.8 : 0.0;
+    // A full white sheen and rim wash out dark surfaces.
+    final dark = ThemeData.estimateBrightnessForColor(base) == Brightness.dark;
     final ringColor = _focused ? scheme.primary : Colors.white;
     final ringWidth = widget.selected || _focused ? 4.0 : 2.5;
 
@@ -74,11 +76,17 @@ class _ChunkyButtonState extends State<ChunkyButton> {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color.lerp(base, Colors.white, 0.45)!, base],
+          colors: [Color.lerp(base, Colors.white, dark ? 0.1 : 0.45)!, base],
         ),
         borderRadius: widget.borderRadius,
         border: Border.all(
-          color: ringColor.withValues(alpha: widget.selected ? 1 : 0.85),
+          color: ringColor.withValues(
+            alpha: widget.selected || _focused
+                ? 1
+                : dark
+                    ? 0.18
+                    : 0.85,
+          ),
           width: ringWidth,
         ),
         boxShadow: [

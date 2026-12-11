@@ -746,6 +746,37 @@ abstract class AppLocalizations {
   /// **'{player} {wins}, {opponent} {losses}'**
   String versusScoreSemantics(
       String player, int wins, String opponent, int losses);
+
+  /// No description provided for @rockBeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Rock breaks scissors'**
+  String get rockBeats;
+
+  /// No description provided for @paperBeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper wraps rock'**
+  String get paperBeats;
+
+  /// No description provided for @scissorsBeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Scissors cut paper'**
+  String get scissorsBeats;
+
+  /// No description provided for @roundByRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Round by round'**
+  String get roundByRound;
+
+  /// No description provided for @recapSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {number}: {player} {playerMove}, {opponent} {opponentMove}'**
+  String recapSemantics(int number, String player, String playerMove,
+      String opponent, String opponentMove);
 }
 
 class _AppLocalizationsDelegate

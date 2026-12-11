@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:rock_paper_scissors/core/theme/app_spacing.dart';
+import 'package:rock_paper_scissors/core/theme/game_colors.dart';
 import 'package:rock_paper_scissors/core/widgets/chunky_button.dart';
 import 'package:rock_paper_scissors/features/game/domain/entities/difficulty.dart';
 import 'package:rock_paper_scissors/features/game/presentation/mappers/robot_look.dart';
@@ -21,6 +22,7 @@ class RobotCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final ink = selected ? GameColors.of(context).handInk : scheme.onSurface;
     final name = difficulty.robotName(context);
     final hint = difficulty.robotHint(context);
 
@@ -51,7 +53,7 @@ class RobotCard extends StatelessWidget {
               name,
               maxLines: 1,
               style: theme.textTheme.titleSmall?.copyWith(
-                color: scheme.onSurface,
+                color: ink,
                 fontWeight: FontWeight.w800,
                 height: 1.1,
               ),
@@ -63,7 +65,7 @@ class RobotCard extends StatelessWidget {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.labelSmall?.copyWith(
-              color: scheme.onSurface.withValues(alpha: 0.8),
+              color: ink.withValues(alpha: 0.8),
               fontWeight: FontWeight.w700,
             ),
           ),

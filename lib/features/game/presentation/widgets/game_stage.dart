@@ -49,7 +49,7 @@ class GameStage extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final colors = GameColors.of(context);
     final phase = state.phase;
-    final match = state.match;
+    final match = state.shownMatch;
     final passAndPlay = match.isPassAndPlay;
     final playerName = match.playerName(context);
     final opponentName = match.opponentName(context);
@@ -112,7 +112,7 @@ class GameStage extends StatelessWidget {
         ? l10n.pickPrompt
         : l10n.playerTurn(state.firstMove == null ? playerName : opponentName);
     final center = SizedBox(
-      height: landscape ? null : 84,
+      height: landscape ? null : 108,
       child: Center(
         child: FittedBox(
           fit: BoxFit.scaleDown,
@@ -122,6 +122,11 @@ class GameStage extends StatelessWidget {
             prompt: prompt,
             opponentName: opponentName,
             playerName: passAndPlay ? playerName : null,
+            winningMove: switch (outcome) {
+              RoundOutcome.win => round?.playerMove,
+              RoundOutcome.loss => round?.opponentMove,
+              RoundOutcome.draw || null => null,
+            },
             chantDuration: chantDuration,
             onBeat: onBeat,
           ),

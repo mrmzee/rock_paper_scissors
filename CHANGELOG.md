@@ -6,6 +6,21 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Each round says why it was won ("Paper wraps rock").
+- The match result shows the hands of every round.
+
+### Fixed
+
+- The score stars filled as soon as a hand was picked, giving the result away before the reveal.
+- The pause menu could be opened while a match was ending, leaving it open under the result page.
+- Two hand glyphs overlapped when a new round started.
+- Unreadable text on selected home cards and washed-out cards in the dark theme.
+- Trophies page had a large gap at the top and an invisible win/draw/loss bar.
+- Home top bar buttons were not aligned to both edges.
+- Sound effects stopped the user's music and ignored the silent switch.
+
 ## [3.1.0] - 2026-11-04
 
 ### Added

@@ -24,4 +24,14 @@ extension MovePresentation on Move {
       Move.scissors => l10n.scissors,
     };
   }
+
+  /// Why this hand wins, e.g. "Paper wraps rock".
+  String reason(BuildContext context) {
+    final l10n = context.l10n;
+    return switch (this) {
+      Move.rock => l10n.rockBeats,
+      Move.paper => l10n.paperBeats,
+      Move.scissors => l10n.scissorsBeats,
+    };
+  }
 }

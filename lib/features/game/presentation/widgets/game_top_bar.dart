@@ -16,7 +16,9 @@ class GameTopBar extends StatelessWidget {
 
   final Match match;
   final VoidCallback onBack;
-  final VoidCallback onPause;
+
+  /// Null while a round is being revealed or the match is ending.
+  final VoidCallback? onPause;
 
   @override
   Widget build(BuildContext context) {

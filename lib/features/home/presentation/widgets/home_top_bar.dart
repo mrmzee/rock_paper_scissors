@@ -32,9 +32,11 @@ class HomeTopBar extends StatelessWidget {
 
     return Row(
       children: [
-        Flexible(
-          flex: 8,
-          child: _LanguageButton(onPressed: onLanguage),
+        Expanded(
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: _LanguageButton(onPressed: onLanguage),
+          ),
         ),
         const SizedBox(width: AppSpacing.sm),
         ChunkyIconButton(
@@ -57,7 +59,7 @@ class HomeTopBar extends StatelessWidget {
           },
           onPressed: onTheme,
         ),
-        const Spacer(),
+        const SizedBox(width: AppSpacing.sm),
         ChunkyIconButton(
           key: const Key('help_button'),
           icon: Icons.question_mark_rounded,

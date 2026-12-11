@@ -61,62 +61,59 @@ class _StatsPageState extends State<StatsPage> {
       ),
       body: AppBackground(
         child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.only(top: kToolbarHeight),
-            child: FutureBuilder<_Trophies>(
-              future: _future,
-              builder: (context, snapshot) {
-                if (snapshot.hasError) {
-                  return _StatsError(onRetry: _reload);
-                }
-                if (!snapshot.hasData) {
-                  return Center(
-                    child: CircularProgressIndicator(
-                      semanticsLabel: context.l10n.loading,
-                    ),
-                  );
-                }
-
-                final (:stats, :badges) = snapshot.data!;
-                if (stats.isEmpty) {
-                  return const _EmptyStats();
-                }
-                final favorite = stats.favoriteMove;
-
-                return Align(
-                  alignment: Alignment.topCenter,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 760),
-                    child: ListView(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.lg,
-                        AppSpacing.md,
-                        AppSpacing.lg,
-                        AppSpacing.xxlg,
-                      ),
-                      children: [
-                        const _StatsTopper(),
-                        const SizedBox(height: AppSpacing.lg),
-                        _WinRateCard(stats: stats),
-                        const SizedBox(height: AppSpacing.lg),
-                        _StatsTiles(stats: stats),
-                        if (favorite != null) ...[
-                          const SizedBox(height: AppSpacing.lg),
-                          FavoriteMoveCard(
-                            move: favorite,
-                            count: stats.movesPlayed[favorite] ?? 0,
-                          ),
-                        ],
-                        const SizedBox(height: AppSpacing.lg),
-                        RobotWinRates(stats: stats),
-                        const SizedBox(height: AppSpacing.lg),
-                        AchievementsGrid(unlocked: badges),
-                      ],
-                    ),
+          child: FutureBuilder<_Trophies>(
+            future: _future,
+            builder: (context, snapshot) {
+              if (snapshot.hasError) {
+                return _StatsError(onRetry: _reload);
+              }
+              if (!snapshot.hasData) {
+                return Center(
+                  child: CircularProgressIndicator(
+                    semanticsLabel: context.l10n.loading,
                   ),
                 );
-              },
-            ),
+              }
+
+              final (:stats, :badges) = snapshot.data!;
+              if (stats.isEmpty) {
+                return const _EmptyStats();
+              }
+              final favorite = stats.favoriteMove;
+
+              return Align(
+                alignment: Alignment.topCenter,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 760),
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.lg,
+                      AppSpacing.md,
+                      AppSpacing.lg,
+                      AppSpacing.xxlg,
+                    ),
+                    children: [
+                      const _StatsTopper(),
+                      const SizedBox(height: AppSpacing.lg),
+                      _WinRateCard(stats: stats),
+                      const SizedBox(height: AppSpacing.lg),
+                      _StatsTiles(stats: stats),
+                      if (favorite != null) ...[
+                        const SizedBox(height: AppSpacing.lg),
+                        FavoriteMoveCard(
+                          move: favorite,
+                          count: stats.movesPlayed[favorite] ?? 0,
+                        ),
+                      ],
+                      const SizedBox(height: AppSpacing.lg),
+                      RobotWinRates(stats: stats),
+                      const SizedBox(height: AppSpacing.lg),
+                      AchievementsGrid(unlocked: badges),
+                    ],
+                  ),
+                ),
+              );
+            },
           ),
         ),
       ),
@@ -258,6 +255,7 @@ class _WinRateCard extends StatelessWidget {
                         color: scheme.onPrimary.withValues(alpha: 0.2),
                       )
                     : Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           if (stats.roundsWon > 0)
                             Expanded(
