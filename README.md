@@ -111,6 +111,10 @@ Each feature follows `domain` (entities, repository interfaces, use cases) → `
 - [x] Achievements / badges
 - [ ] Crash reporting
 
+## Contributing
+
+Issues and pull requests are welcome. Please read the [contributing guide](CONTRIBUTING.md) and the [code of conduct](https://github.com/mrmzee/.github/blob/main/CODE_OF_CONDUCT.md). Report vulnerabilities privately, as described in the [security policy](https://github.com/mrmzee/.github/blob/main/SECURITY.md).
+
 ## License
 
 [MIT](LICENSE). Bundled assets keep their own licenses (see Credits).
