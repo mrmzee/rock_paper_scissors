@@ -3,7 +3,17 @@
 [![CI](https://github.com/mrmzee/rock_paper_scissors/actions/workflows/ci.yml/badge.svg)](https://github.com/mrmzee/rock_paper_scissors/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+<p align="center">
+  <img src="docs/banner.png" alt="Rock Paper Scissors on three phones" width="100%" />
+</p>
+
 A kid-friendly Flutter Rock Paper Scissors game against a robot or a friend, with English and Persian (RTL) support, sound effects, and local stats.
+
+## Screenshots
+
+| Home | A round | Dark theme |
+| --- | --- | --- |
+| <img src="docs/screenshots/home.png" width="240" alt="Home screen" /> | <img src="docs/screenshots/round.png" width="240" alt="Winning a round" /> | <img src="docs/screenshots/home-dark.png" width="240" alt="Home screen, dark theme" /> |
 
 ## Features
 
